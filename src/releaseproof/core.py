@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 from collections.abc import Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -50,7 +50,7 @@ def generate_manifest(root: Path, output: Path | None = None) -> dict[str, Any]:
         raise ValueError("release directory contains no artifacts")
     return {
         "schema_version": 1,
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "release_root": root.name,
         "artifacts": artifacts,
     }
