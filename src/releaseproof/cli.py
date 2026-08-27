@@ -11,7 +11,7 @@ from .core import generate_manifest, verify_manifest
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate and verify release evidence.")
+    parser = argparse.ArgumentParser(description="릴리스 무결성 근거를 생성하고 검증합니다.")
     subparsers = parser.add_subparsers(dest="command", required=True)
     generate = subparsers.add_parser("generate")
     generate.add_argument("root", type=Path)
@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
             result = generate_manifest(args.root, args.output)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-            print(f"Wrote {len(result['artifacts'])} artifact(s) to {args.output}")
+            print(f"산출물 {len(result['artifacts'])}개의 근거를 {args.output}에 저장했습니다.")
             return 0
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         result = verify_manifest(
@@ -56,4 +56,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

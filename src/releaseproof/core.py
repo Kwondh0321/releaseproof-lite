@@ -94,41 +94,41 @@ def verify_manifest(
     if sbom_path:
         sbom_names, sbom_digests = _sbom_evidence(json.loads(sbom_path.read_text(encoding="utf-8")))
     elif require_sbom:
-        findings.append({"code": "RP004", "severity": "high", "message": "An SBOM is required but was not provided."})
+        findings.append({"code": "RP004", "severity": "high", "message": "필수 SBOM이 제공되지 않았습니다."})
 
     provenance_subjects: dict[str, str] = {}
     if provenance_path:
         provenance_subjects = _provenance_subjects(json.loads(provenance_path.read_text(encoding="utf-8")))
     elif require_provenance:
-        findings.append({"code": "RP005", "severity": "high", "message": "Provenance is required but was not provided."})
+        findings.append({"code": "RP005", "severity": "high", "message": "필수 Provenance가 제공되지 않았습니다."})
 
     verified = []
     for artifact in artifacts:
         if not isinstance(artifact, dict) or not isinstance(artifact.get("path"), str) or not isinstance(artifact.get("sha256"), str):
-            findings.append({"code": "RP001", "severity": "high", "message": "An artifact entry is malformed."})
+            findings.append({"code": "RP001", "severity": "high", "message": "산출물 항목 형식이 잘못됐습니다."})
             continue
         relative = artifact["path"]
         path = (root / relative).resolve()
         try:
             path.relative_to(root.resolve())
         except ValueError:
-            findings.append({"code": "RP001", "severity": "high", "message": f"Artifact escapes release root: {relative}"})
+            findings.append({"code": "RP001", "severity": "high", "message": f"산출물 경로가 릴리스 루트를 벗어납니다: {relative}"})
             continue
         if not path.is_file():
-            findings.append({"code": "RP002", "severity": "high", "message": f"Artifact is missing: {relative}"})
+            findings.append({"code": "RP002", "severity": "high", "message": f"산출물이 없습니다: {relative}"})
             continue
         actual = sha256(path)
         expected = artifact["sha256"].lower()
         if actual != expected:
-            findings.append({"code": "RP003", "severity": "critical", "message": f"Checksum mismatch: {relative}"})
+            findings.append({"code": "RP003", "severity": "critical", "message": f"체크섬이 일치하지 않습니다: {relative}"})
             continue
         verified.append(relative)
         if sbom_path and relative not in sbom_names and path.name not in sbom_names and actual not in sbom_digests:
-            findings.append({"code": "RP006", "severity": "medium", "message": f"Artifact is not referenced by the SBOM: {relative}"})
+            findings.append({"code": "RP006", "severity": "medium", "message": f"SBOM에서 산출물을 찾을 수 없습니다: {relative}"})
         if provenance_path:
             provenance_digest = provenance_subjects.get(relative) or provenance_subjects.get(path.name)
             if provenance_digest != actual:
-                findings.append({"code": "RP007", "severity": "high", "message": f"Provenance subject digest missing or mismatched: {relative}"})
+                findings.append({"code": "RP007", "severity": "high", "message": f"Provenance subject 다이제스트가 없거나 일치하지 않습니다: {relative}"})
 
     return {
         "verified": verified,
@@ -136,4 +136,3 @@ def verify_manifest(
         "ok": not findings,
         "summary": {"artifacts": len(artifacts), "verified": len(verified), "findings": len(findings)},
     }
-

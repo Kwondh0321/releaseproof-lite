@@ -1,8 +1,8 @@
 # ReleaseProof Lite
 
-ReleaseProof Lite generates release checksum manifests and verifies artifacts against optional SBOM and SLSA-style provenance evidence. It is a small, dependency-free integrity gate for GitHub Actions and local release workflows.
+ReleaseProof Lite는 릴리스 체크섬을 만들고 산출물을 SBOM 및 SLSA 형태의 출처 증거와 대조하는 가벼운 공급망 검증 도구입니다.
 
-## Run
+## 설치 및 사용
 
 ```bash
 python -m pip install -e .
@@ -13,23 +13,24 @@ releaseproof verify releaseproof.json --root ./dist \
   --provenance provenance.json --require-provenance
 ```
 
-## Checks
+## 검사 항목
 
-- Artifact paths stay inside the release root
-- Files exist and match the recorded SHA-256
-- SBOM evidence mentions each artifact by name or digest
-- Provenance subjects contain the expected SHA-256
-- Required evidence is present
+- 산출물 경로가 릴리스 루트 밖으로 벗어나지 않는지
+- 파일이 존재하고 기록된 SHA-256과 일치하는지
+- SBOM이 각 산출물 이름 또는 다이제스트를 포함하는지
+- Provenance subject의 SHA-256이 일치하는지
+- 필수 증거가 제공됐는지
 
-This “Lite” implementation validates evidence structure and digest relationships. It does not verify Sigstore identities, transparency-log inclusion, certificate chains, or a full SPDX/CycloneDX schema. Use dedicated Sigstore and SBOM validators alongside it for high-assurance releases.
+Lite 버전은 증거 구조와 다이제스트 관계를 검사합니다. Sigstore 인증서, 투명성 로그, 전체 SPDX/CycloneDX 스키마 검증은 전용 도구를 함께 사용해야 합니다.
 
-## Development
+## 개발
 
 ```bash
 python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-## License
+## 라이선스
 
 MIT
+
