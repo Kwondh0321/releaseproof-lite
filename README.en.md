@@ -1,6 +1,6 @@
 # ReleaseProof Lite
 
-[한국어](README.md) | English
+[한국어](README.md) | English | [Changelog / 변경 기록](CHANGELOG.md)
 
 ReleaseProof Lite creates release checksum manifests and verifies artifacts against optional SBOM and SLSA-style provenance evidence.
 

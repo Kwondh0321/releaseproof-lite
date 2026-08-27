@@ -1,6 +1,6 @@
 # ReleaseProof Lite
 
-한국어 | [English](README.en.md)
+한국어 | [English](README.en.md) | [변경 기록 / Changelog](CHANGELOG.md)
 
 ReleaseProof Lite는 릴리스 체크섬을 만들고 산출물을 SBOM 및 SLSA 형태의 출처 증거와 대조하는 가벼운 공급망 검증 도구입니다.
 
