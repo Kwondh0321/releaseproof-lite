@@ -12,9 +12,16 @@ license = { text = "MIT" }
 authors = [{ name = "Kwondh0321" }]
 keywords = ["release", "sbom", "provenance", "slsa", "supply-chain"]
 
+[project.optional-dependencies]
+dev = ["ruff==0.16.4"]
+
+[project.urls]
+Homepage = "https://github.com/Kwondh0321/releaseproof-lite"
+Repository = "https://github.com/Kwondh0321/releaseproof-lite.git"
+Issues = "https://github.com/Kwondh0321/releaseproof-lite/issues"
+
 [project.scripts]
 releaseproof = "releaseproof.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-

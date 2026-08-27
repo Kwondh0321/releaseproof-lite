@@ -1,11 +1,17 @@
 # ReleaseProof Lite
 
+한국어 | [English](README.en.md)
+
 ReleaseProof Lite는 릴리스 체크섬을 만들고 산출물을 SBOM 및 SLSA 형태의 출처 증거와 대조하는 가벼운 공급망 검증 도구입니다.
 
 ## 설치 및 사용
 
 ```bash
-python -m pip install -e .
+git clone https://github.com/Kwondh0321/releaseproof-lite.git
+cd releaseproof-lite
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install .
 releaseproof generate ./dist --output releaseproof.json
 releaseproof verify releaseproof.json --root ./dist
 releaseproof verify releaseproof.json --root ./dist \
@@ -33,4 +39,3 @@ python -m unittest discover -s tests -v
 ## 라이선스
 
 MIT
-

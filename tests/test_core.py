@@ -29,9 +29,17 @@ class ReleaseProofTests(unittest.TestCase):
             digest = hashlib.sha256(b"artifact").hexdigest()
             manifest = generate_manifest(root)
             sbom = root / "sbom.json"
-            sbom.write_text(json.dumps({"files": [{"fileName": "app.bin", "sha256": digest}]}), encoding="utf-8")
+            sbom.write_text(
+                json.dumps({"files": [{"fileName": "app.bin", "sha256": digest}]}),
+                encoding="utf-8",
+            )
             provenance = root / "provenance.json"
-            provenance.write_text(json.dumps({"subject": [{"name": "app.bin", "digest": {"sha256": digest}}]}), encoding="utf-8")
+            provenance.write_text(
+                json.dumps(
+                    {"subject": [{"name": "app.bin", "digest": {"sha256": digest}}]}
+                ),
+                encoding="utf-8",
+            )
             result = verify_manifest(manifest, root, sbom, provenance)
             self.assertTrue(result["ok"])
 
@@ -40,10 +48,33 @@ class ReleaseProofTests(unittest.TestCase):
             root = Path(temporary)
             (root / "app.bin").write_bytes(b"artifact")
             manifest_path = root / "manifest.json"
-            manifest_path.write_text(json.dumps(generate_manifest(root, manifest_path)), encoding="utf-8")
-            self.assertEqual(1, main(["verify", str(manifest_path), "--root", str(root), "--require-sbom"]))
+            manifest_path.write_text(
+                json.dumps(generate_manifest(root, manifest_path)), encoding="utf-8"
+            )
+            self.assertEqual(
+                1,
+                main(
+                    [
+                        "verify",
+                        str(manifest_path),
+                        "--root",
+                        str(root),
+                        "--require-sbom",
+                    ]
+                ),
+            )
+
+    def test_rejects_empty_release_and_malformed_manifest_entries(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with self.assertRaises(ValueError):
+                generate_manifest(root)
+            (root / "app.bin").write_bytes(b"artifact")
+            malformed = {"artifacts": [{"path": "app.bin", "sha256": "not-a-digest"}]}
+            result = verify_manifest(malformed, root)
+            self.assertFalse(result["ok"])
+            self.assertEqual("RP001", result["findings"][0]["code"])
 
 
 if __name__ == "__main__":
     unittest.main()
-
